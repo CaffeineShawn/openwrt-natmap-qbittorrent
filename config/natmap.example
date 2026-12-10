@@ -1,0 +1,17 @@
+# /etc/config/natmap 中新增一个 qB 专用 section 的示例。
+# 所有 <占位符> 替换为你环境的值后再启用(端口须为数字)。
+
+config natmap
+	option enable '1'
+	option family 'ipv4'
+	option interface 'lan'
+	option port '<QB_BIND_PORT>'
+	option udp_mode '0'
+	option interval '60'
+	option stun_server '<STUN_SERVER>'
+	option http_server '<HTTP_KEEPALIVE_HOST>'
+	option forward_target '<PC_LAN_IP>'
+	option forward_port '0'
+	option notify_script '/root/natmap/natmap_qb.sh'
+	option log_stdout '1'
+	option log_stderr '1'
